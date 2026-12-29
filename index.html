@@ -1,22 +1,63 @@
 <!doctype html>
-  <html lang="en">
-  <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>nsp.ninja — Under construction</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060916">
+<title>nsp.ninja — Under construction</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23060916' stroke='%237cecff' stroke-width='3'/%3E%3Cpath d='M19 45V19l26 26V19' fill='none' stroke='%237cecff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d111a; color: #f3f5f9; font-family: system-ui, -apple-system, sans-serif; }
-main { padding: 2rem; text-align: center; }
-.domain { color: #89aaf7; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.12em; }
-h1 { margin: 1rem 0; font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -0.04em; }
-p { color: #a8b2c5; }
-  </style>
-  </head>
-  <body>
-  <main>
-  <p class="domain">nsp.ninja</p>
-  <h1>Under construction</h1>
-  <p>Check back soon.</p>
-  </main>
-  </body>
-  </html>
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body { margin: 0; background: #060916; color: #f4f7ff; }
+.page { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; background: radial-gradient(ellipse at 73% 46%, #142343 0%, transparent 43%), radial-gradient(ellipse at 15% 95%, #171332 0%, transparent 40%), #060916; }
+.page::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .23; background-image: linear-gradient(#78cfff20 1px, transparent 1px), linear-gradient(90deg, #78cfff20 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 70% 50%, #000, transparent 75%); animation: grid 24s linear infinite; }
+.page::after { content: ""; position: absolute; z-index: -1; width: 45vw; height: 45vw; right: -15vw; top: -25vw; border-radius: 50%; background: #4267ff; filter: blur(130px); opacity: .12; pointer-events: none; }
+header, footer { width: min(100%, 1440px); margin: 0 auto; padding: 32px clamp(24px, 6vw, 88px); display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; letter-spacing: .09em; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #69e8ff80; border-radius: 9px; color: #81eeff; background: #57dbff0d; box-shadow: 0 0 20px #4fddff20; font-size: 17px; }
+.status { display: flex; align-items: center; gap: 9px; color: #9baec7; font: 10px ui-monospace, SFMono-Regular, monospace; letter-spacing: .16em; text-transform: uppercase; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7cf4e1; box-shadow: 0 0 12px #7cf4e1; animation: pulse 3s ease-in-out infinite; }
+main { width: min(100%, 1440px); margin: auto; padding: 30px clamp(24px, 6vw, 88px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3vw; }
+.copy { position: relative; z-index: 2; }
+.eyebrow { color: #83e9f7; font: 11px ui-monospace, SFMono-Regular, monospace; letter-spacing: .2em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ""; width: 38px; height: 1px; background: #83e9f7; box-shadow: 0 0 10px #83e9f7; }
+h1 { margin: 25px 0 20px; font-size: clamp(3.2rem, 6.8vw, 6.5rem); line-height: .98; letter-spacing: -.065em; font-weight: 750; }
+h1 span { display: block; background: linear-gradient(100deg, #f5fbff 4%, #8feeff 55%, #b89aff 100%); color: transparent; background-clip: text; }
+.lead { margin: 0; color: #a6b4c9; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.6; }
+.rule { margin-top: 42px; width: 130px; height: 1px; background: linear-gradient(90deg, #6ce6f7, #9e79ff, transparent); box-shadow: 0 0 12px #62dfff66; }
+.stage { position: relative; width: min(100%, 560px); aspect-ratio: 1; justify-self: center; }
+.stage::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: radial-gradient(circle, #4ed9ff35, #5136ab14 40%, transparent 70%); filter: blur(15px); animation: breathe 6s ease-in-out infinite; }
+.orbit { position: absolute; border-radius: 50%; border: 1px solid #70e5ff33; animation: spin 20s linear infinite; }
+.orbit::after { content: ""; position: absolute; top: 8%; left: 21%; width: 6px; height: 6px; border-radius: 50%; background: #a9f8ff; box-shadow: 0 0 12px 3px #58dcff; }
+.orbit.one { inset: 5%; border-top: 1px solid #80edff; border-right: 1px solid #9b82ff88; box-shadow: 0 0 24px #4ad8ff18, inset 0 0 24px #4ad8ff0d; }
+.orbit.two { inset: 16%; border: 1px dashed #8d9eff77; animation-duration: 30s; animation-direction: reverse; }
+.orbit.two::after { top: auto; bottom: 5%; left: 30%; background: #bda8ff; box-shadow: 0 0 12px 3px #997aff; }
+.orbit.three { inset: 27%; border-left: 2px solid #79ecff; border-bottom: 2px solid #a482ff; animation-duration: 12s; }
+.sweep { position: absolute; inset: 6%; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg, #62ddff20 42deg, transparent 44deg, transparent 360deg); animation: spin 9s linear infinite; }
+.core { position: absolute; inset: 34%; display: grid; place-items: center; transform: rotate(45deg); border: 1px solid #90efffa0; border-radius: 22%; background: linear-gradient(135deg, #273d69, #0b142c 55%, #281b48); box-shadow: 0 0 35px #54deff66, inset 0 0 30px #72e1ff22; }
+.core svg { width: 64%; height: 64%; transform: rotate(-45deg); filter: drop-shadow(0 0 6px #78edff); }
+.node { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #9bf3ff; box-shadow: 0 0 14px 3px #62dfff; animation: pulse 4s ease-in-out infinite; }
+.node.a { top: 18%; right: 16%; } .node.b { bottom: 21%; left: 13%; animation-delay: -2s; } .node.c { bottom: 10%; right: 30%; animation-delay: -1s; }
+.detail { position: absolute; color: #7b9ab3; font: 10px ui-monospace, SFMono-Regular, monospace; letter-spacing: .16em; }
+.detail.left { left: 1%; top: 50%; } .detail.right { right: 0; bottom: 25%; }
+footer { color: #64748d; font: 10px ui-monospace, SFMono-Regular, monospace; letter-spacing: .14em; text-transform: uppercase; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { 50% { transform: scale(1.12); opacity: .65; } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes grid { to { background-position: 64px 64px; } }
+@media (max-width: 760px) { header, footer { padding: 24px; } main { grid-template-columns: 1fr; gap: 0; padding: 32px 24px 10px; } h1 { font-size: clamp(3rem, 11vw, 5.5rem); } .stage { width: min(88vw, 430px); margin: 8px auto; } .rule { margin-top: 25px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header><div class="brand"><span class="brand-mark" aria-hidden="true">/</span><span>nsp.ninja</span></div><div class="status">Under construction</div></header>
+<main>
+<section class="copy"><div class="eyebrow">nsp.ninja</div><h1>Under <span>construction</span></h1><p class="lead">Check back soon.</p><div class="rule" aria-hidden="true"></div></section>
+<div class="stage" aria-hidden="true"><div class="sweep"></div><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div><div class="core"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="27" y="27" width="46" height="46" rx="8" stroke="#a8f6ff" stroke-width="2"/><path d="M36 27V14 M50 27V14 M64 27V14 M36 73V86 M50 73V86 M64 73V86 M27 36H14 M27 50H14 M27 64H14 M73 36H86 M73 50H86 M73 64H86" stroke="#79dcf4" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="50" r="12" stroke="#b5a2ff" stroke-width="2"/><circle cx="50" cy="50" r="4" fill="#b5f8ff"/></svg></div><i class="node a"></i><i class="node b"></i><i class="node c"></i><span class="detail left">01 / NSP</span><span class="detail right">NINJA / 01</span></div>
+</main>
+<footer><span>nsp.ninja</span><span>Check back soon</span></footer>
+</div>
+</body>
+</html>
